@@ -53,6 +53,7 @@ import com.velocitypowered.proxy.protocol.packet.RespawnPacket;
 import com.velocitypowered.proxy.protocol.packet.ServerDataPacket;
 import com.velocitypowered.proxy.protocol.packet.ServerLoginPacket;
 import com.velocitypowered.proxy.protocol.packet.ServerLoginSuccessPacket;
+import com.velocitypowered.proxy.protocol.packet.ServerPingPacket;
 import com.velocitypowered.proxy.protocol.packet.ServerboundCookieResponsePacket;
 import com.velocitypowered.proxy.protocol.packet.ServerboundCustomClickActionPacket;
 import com.velocitypowered.proxy.protocol.packet.ServerboundOptionsAppliedPacket;
@@ -409,6 +410,10 @@ public interface MinecraftSessionHandler {
   }
 
   default boolean handle(ClientboundPostEffectsPacket packet) {
+    return false;
+  }
+
+  default boolean handle(ServerPingPacket packet) {
     return false;
   }
 
